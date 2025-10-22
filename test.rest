@@ -1,0 +1,111 @@
+### === API CULTURA AGRÍCOLA - EXEMPLOS DE TESTES === ###
+
+### 1. Listar todas as culturas (inicial - deve estar vazio)
+GET http://localhost:8080/api/cultura
+
+### 2. Criar cultura - SOJA
+POST http://localhost:8080/api/cultura
+Content-Type: application/json
+
+{
+  "codigo_cultura": "SOJA-2024",
+  "nome_cultura": "Soja",
+  "ano_safra": 2024
+}
+
+### 3. Criar cultura - MILHO
+POST http://localhost:8080/api/cultura
+Content-Type: application/json
+
+{
+  "codigo_cultura": "MILHO-2024",
+  "nome_cultura": "Milho",
+  "ano_safra": 2024
+}
+
+### 4. Criar cultura - FEIJÃO
+POST http://localhost:8080/api/cultura
+Content-Type: application/json
+
+{
+  "codigo_cultura": "FEIJAO-2025",
+  "nome_cultura": "Feijão",
+  "ano_safra": 2025
+}
+
+### 5. Listar todas as culturas (agora deve ter 3)
+GET http://localhost:8080/api/cultura
+
+
+### 6. Buscar cultura específica por código
+GET http://localhost:8080/api/cultura/SOJA-2024
+
+
+### 7. Atualizar cultura SOJA-2024
+PUT http://localhost:8080/api/cultura/SOJA-2024
+Content-Type: application/json
+
+{
+  "nome_cultura": "Soja Transgênica",
+  "ano_safra": 2024
+}
+
+
+### 8. Verificar atualização
+GET http://localhost:8080/api/cultura/SOJA-2024
+
+
+### 9. Deletar cultura FEIJAO-2025
+DELETE http://localhost:8080/api/cultura/FEIJAO-2025
+
+### 10. Listar todas (deve ter 2 agora)
+GET http://localhost:8080/api/cultura
+
+
+### === TESTES DE VALIDAÇÃO E ERROS === ###
+
+### 11. Tentar buscar cultura inexistente (deve retornar 404)
+GET http://localhost:8080/api/cultura/INEXISTENTE-9999
+
+### 12. Tentar criar com código duplicado (deve retornar 409)
+POST http://localhost:8080/api/cultura
+Content-Type: application/json
+
+{
+  "codigo_cultura": "SOJA-2024",
+  "nome_cultura": "Soja Duplicada",
+  "ano_safra": 2024
+}
+
+
+### 13. Tentar criar sem campos obrigatórios (deve retornar 400)
+POST http://localhost:8080/api/cultura
+Content-Type: application/json
+
+{
+  "codigo_cultura": "TESTE-2024"
+}
+
+### 14. Tentar criar com ano inválido (deve retornar 400)
+POST http://localhost:8080/api/cultura
+Content-Type: application/json
+
+{
+  "codigo_cultura": "TESTE-2024",
+  "nome_cultura": "Teste",
+  "ano_safra": 1800
+}
+
+
+### 15. Tentar atualizar cultura inexistente (deve retornar 404)
+PUT http://localhost:8080/api/cultura/NAO-EXISTE-2024
+Content-Type: application/json
+
+{
+  "nome_cultura": "Teste",
+  "ano_safra": 2024
+}
+
+
+### 16. Tentar deletar cultura inexistente (deve retornar 404)
+DELETE http://localhost:8080/api/cultura/NAO-EXISTE-2024
